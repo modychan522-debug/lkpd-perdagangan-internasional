@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD – Perdagangan Internasional</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy:      #0d2b5e;
+  --blue:      #1565c0;
+  --cobalt:    #1e88e5;
+  --sky:       #42a5f5;
+  --ice:       #e3f2fd;
+  --ice2:      #f0f7ff;
+  --white:     #ffffff;
+  --gold:      #f59e0b;
+  --goldbg:    #fffbeb;
+  --teal:      #0097a7;
+  --green:     #2e7d32;
+  --red:       #c62828;
+  --text:      #0f1e35;
+  --muted:     #5a7296;
+  --border:    #cce0f5;
+  --shadow-sm: 0 2px 8px rgba(13,43,94,.08);
+  --shadow:    0 6px 32px rgba(13,43,94,.12);
+  --shadow-lg: 0 16px 60px rgba(13,43,94,.18);
+  --r:         18px;
+  --r-sm:      10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+  background: #dce8f7;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(30,136,229,.15) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(13,43,94,.12) 0%, transparent 50%);
+  min-height: 100vh;
+  padding: 28px 16px 60px;
+  color: var(--text);
+}
+
+/* ── WRAPPER ── */
+.page { max-width: 900px; margin: 0 auto; }
+
+/* ── HERO HEADER ── */
+.hero {
+  background: linear-gradient(135deg, #0a1f4e 0%, #1565c0 55%, #1e88e5 100%);
+  border-radius: 24px;
+  padding: 0;
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+}
+@media(max-width:640px){ .hero { grid-template-columns: 1fr; } }
+
+.hero-bg-circles {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.hero-bg-circles span {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,.06);
+}
+.hero-bg-circles span:nth-child(1) { width:320px;height:320px;top:-80px;right:80px; }
+.hero-bg-circles span:nth-child(2) { width:180px;height:180px;bottom:-60px;left:40px; }
+.hero-bg-circles span:nth-child(3) { width:100px;height:100px;top:30px;left:200px;background:rgba(255,255,255,.04); }
+
+.hero-content { padding: 40px 40px 36px; position: relative; z-index: 2; }
+
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50px;
+  padding: 5px 16px;
+  font-size: 11px; font-weight: 800;
+  color: #fff; letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 14px; font-weight: 500;
+  color: rgba(255,255,255,.78);
+  line-height: 1.6; margin-bottom: 24px;
+  max-width: 480px;
+}
+
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-tag {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,.12);
+  border-radius: 8px; padding: 5px 12px;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.9);
+}
+
+.hero-illo {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px; padding: 32px 20px;
+  position: relative; z-index: 2;
+}
+@media(max-width:640px){ .hero-illo { display: none; } }
+
+.illo-ship {
+  font-size: 64px;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,.3));
+  animation: float 3s ease-in-out infinite;
+}
+.illo-row { display: flex; gap: 8px; font-size: 28px; margin-top: 4px; }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ── QR CODE CONTAINER ── */
+.qr-container {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.qr-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+#qrcode {
+  padding: 12px;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid var(--ice);
+}
+
+#qrcode img {
+  display: block;
+  margin: 0 auto;
+}
+
+.qr-hint {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ── PROGRESS STRIP ── */
+.progress-strip {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; gap: 16px;
+}
+.prog-label { font-size: 12px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+.prog-track {
+  flex: 1; height: 8px;
+  background: var(--ice);
+  border-radius: 99px; overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cobalt), var(--teal));
+  border-radius: 99px;
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+.prog-pct { font-size: 13px; font-weight: 800; color: var(--cobalt); min-width: 38px; text-align: right; }
+
+/* ── SECTION DIVIDER ── */
+.sec-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 8px 0 14px;
+  font-size: 10.5px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--blue);
+}
+.sec-divider::before {
+  content: '';
+  width: 4px; height: 16px;
+  background: var(--cobalt);
+  border-radius: 4px; flex-shrink: 0;
+}
+.sec-divider::after {
+  content: ''; flex: 1;
+  height: 1.5px; background: var(--border);
+  border-radius: 2px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  transition: box-shadow .2s;
+}
+.card:focus-within { box-shadow: var(--shadow); }
+
+.card-hd {
+  display: flex; align-items: center; gap: 12px;
+  padding: 15px 22px;
+  background: linear-gradient(90deg, var(--ice2), var(--white));
+  border-bottom: 1.5px solid var(--border);
+}
+.card-ic {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.ic-blue  { background: var(--cobalt); }
+.ic-gold  { background: var(--gold); }
+.ic-teal  { background: var(--teal); }
+.ic-navy  { background: var(--navy); }
+.ic-green { background: var(--green); }
+
+.card-hd-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px; font-weight: 800; color: var(--navy);
+}
+.card-hd-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+.card-bd { padding: 22px; }
+
+/* ── IDENTITY ── */
+.id-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media(max-width:560px){ .id-grid { grid-template-columns: 1fr; } }
+
+.field label {
+  display: block; font-size: 11px; font-weight: 700;
+  color: var(--blue); letter-spacing: .6px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; color: var(--text);
+  background: var(--ice2);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.field input:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(30,136,229,.14);
+  background: #fff;
+}
+
+/* ── TUJUAN ── */
+.tujuan-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.tujuan-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--ice2);
+  border-left: 4px solid var(--cobalt);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  font-size: 13.5px; font-weight: 500; color: var(--text);
+  line-height: 1.6;
+  transition: background .2s;
+}
+.tujuan-list li:hover { background: var(--ice); }
+.t-num {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: var(--cobalt); color: #fff;
+  font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── STUDI KASUS ── */
+.sk-box {
+  background: var(--goldbg);
+  border: 2px solid #fde68a;
+  border-radius: 14px; padding: 22px 24px;
+  position: relative; overflow: hidden;
+}
+.sk-box::after {
+  content: '🌏';
+  position: absolute; right: -8px; bottom: -12px;
+  font-size: 90px; opacity: .07; pointer-events: none;
+}
+.sk-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--gold); color: #fff;
+  border-radius: 8px; padding: 6px 14px;
+  font-size: 12px; font-weight: 700; margin-bottom: 14px;
+}
+.sk-body { font-size: 13.5px; line-height: 1.9; color: var(--text); }
+.sk-body p { margin-bottom: 11px; }
+.sk-body p:last-child { margin-bottom: 0; }
+.hl {
+  background: linear-gradient(120deg, #fde68a 0%, #fbbf24 100%);
+  border-radius: 4px; padding: 1px 6px; font-weight: 700;
+}
+
+/* ── TRADE FLOW ── */
+.flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.fn {
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 11.5px; font-weight: 700; color: #fff;
+  text-align: center; display: flex; flex-direction: column;
+  align-items: center; gap: 3px; min-width: 80px;
+}
+.fn-e { font-size: 22px; }
+.fa { font-size: 20px; color: var(--cobalt); font-weight: 900; }
+
+/* ── TABLE ── */
+.tbl-wrap { overflow-x: auto; border-radius: 0 0 var(--r) var(--r); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+thead tr { background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%); }
+thead th {
+  padding: 13px 16px; font-weight: 700; font-size: 12.5px;
+  color: #fff; text-align: left; letter-spacing: .3px;
+  white-space: nowrap;
+}
+thead th:first-child { border-radius: 0; }
+
+tbody tr { transition: background .12s; }
+tbody tr:nth-child(even) { background: var(--ice2); }
+tbody tr:hover { background: #dbeeff; }
+
+tbody td {
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle; padding: 0;
+}
+.td-kegiatan { padding: 12px 16px; font-weight: 600; color: var(--text); min-width: 220px; }
+.td-kegiatan .ke-icon { margin-right: 6px; }
+
+tbody td select, tbody td input[type="text"] {
+  width: 100%; border: none;
+  padding: 12px 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px; color: var(--text);
+  background: transparent; outline: none;
+}
+tbody td select:focus, tbody td input[type="text"]:focus {
+  background: #e3f2fd;
+  outline: 2px solid var(--cobalt);
+  outline-offset: -2px;
+}
+.sel-ekspor { color: var(--green); font-weight: 700; }
+.sel-impor  { color: var(--red);   font-weight: 700; }
+
+/* ── QUESTIONS ── */
+.q-stack { display: flex; flex-direction: column; gap: 16px; }
+
+.q-card {
+  border: 2px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  transition: border-color .2s;
+}
+.q-card:focus-within {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(30,136,229,.12);
+}
+.q-hd {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 18px;
+  background: linear-gradient(90deg, var(--ice2), #fff);
+  border-bottom: 1px solid var(--border);
+}
+.q-num {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--navy); color: #fff;
+  font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.q-text { font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.5; }
+
+.q-card textarea {
+  width: 100%; border: none;
+  padding: 14px 18px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px; color: var(--text);
+  background: #fff; resize: vertical;
+  min-height: 88px; outline: none; line-height: 1.75;
+}
+.q-card textarea::placeholder { color: #aac4e0; font-style: italic; }
+
+/* char count */
+.q-foot {
+  padding: 6px 18px;
+  text-align: right;
+  font-size: 11px; color: var(--muted);
+  background: var(--ice2);
+  border-top: 1px solid var(--border);
+}
+
+/* ── DUAL (KESIMPULAN + REFLEKSI) ── */
+.dual { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+@media(max-width:560px){ .dual { grid-template-columns: 1fr; } }
+
+.dual-card { background: #fff; border-radius: var(--r); box-shadow: var(--shadow-sm); overflow: hidden; border: 1.5px solid var(--border); }
+.dual-hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 20px; border-bottom: 1.5px solid var(--border);
+}
+.dual-hd.kesimpulan { background: linear-gradient(90deg, var(--ice2), #fff); }
+.dual-hd.refleksi   { background: linear-gradient(90deg, #f0fdf4, #fff); }
+.dual-title { font-family: 'Nunito', sans-serif; font-size: 14.5px; font-weight: 800; color: var(--navy); }
+.dual-card textarea {
+  width: 100%; border: none;
+  padding: 16px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; line-height: 1.8;
+  min-height: 130px; resize: vertical;
+  background: #fff; outline: none; color: var(--text);
+}
+.dual-card textarea::placeholder { color: #aac4e0; font-style: italic; }
+.dual-card:focus-within { box-shadow: var(--shadow); border-color: var(--cobalt); }
+
+/* ── SEND MODAL ── */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(10,25,60,.55);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999; padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: #fff; border-radius: 22px;
+  padding: 36px 40px;
+  max-width: 480px; width: 100%;
+  box-shadow: 0 24px 80px rgba(10,25,60,.3);
+  transform: translateY(20px) scale(.97);
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+}
+.modal-backdrop.open .modal { transform: translateY(0) scale(1); }
+
+.modal-close {
+  position: absolute; top: 16px; right: 18px;
+  background: var(--ice); border: none; border-radius: 8px;
+  width: 32px; height: 32px; font-size: 18px;
+  cursor: pointer; color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.modal-close:hover { background: var(--border); }
+
+.modal-icon { font-size: 52px; text-align: center; margin-bottom: 14px; }
+.modal-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 21px; font-weight: 900; color: var(--navy);
+  text-align: center; margin-bottom: 6px;
+}
+.modal-desc { font-size: 13.5px; color: var(--muted); text-align: center; line-height: 1.6; margin-bottom: 24px; }
+
+.modal-field { margin-bottom: 16px; }
+.modal-field label { display: block; font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 7px; }
+.modal-field input, .modal-field select {
+  width: 100%; border: 2px solid var(--border); border-radius: 10px;
+  padding: 11px 14px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; color: var(--text); background: var(--ice2); outline: none;
+  transition: border-color .2s;
+}
+.modal-field input:focus, .modal-field select:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(30,136,229,.14);
+  background: #fff;
+}
+
+.modal-btns { display: flex; gap: 10px; margin-top: 8px; }
+.btn-send-confirm {
+  flex: 1; background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff; border: none; border-radius: 12px;
+  padding: 13px 20px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(13,43,94,.25);
+  transition: transform .15s, box-shadow .15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-send-confirm:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(13,43,94,.35); }
+.btn-send-confirm:disabled { opacity: .6; pointer-events: none; }
+
+.btn-cancel {
+  background: var(--ice); color: var(--muted); border: 2px solid var(--border);
+  border-radius: 12px; padding: 13px 18px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: background .15s;
+}
+.btn-cancel:hover { background: var(--border); }
+
+/* success state */
+.modal-success { text-align: center; display: none; }
+.modal-success .s-icon { font-size: 64px; margin-bottom: 16px; }
+.modal-success .s-title { font-family:'Nunito',sans-serif; font-size:22px; font-weight:900; color: var(--green); margin-bottom: 8px; }
+.modal-success .s-desc { font-size:13.5px; color:var(--muted); line-height:1.6; }
+
+/* ── BOTTOM BAR ── */
+.bottom-bar {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 18px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid var(--border);
+}
+.bar-left { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn-main {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: #fff; border: none; border-radius: 12px;
+  padding: 12px 26px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(13,43,94,.22);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(13,43,94,.32); }
+
+.btn-send {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, #0097a7, #00796b);
+  color: #fff; border: none; border-radius: 12px;
+  padding: 12px 26px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0,121,107,.25);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-send:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(0,121,107,.35); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; color: var(--muted);
+  border: 2px solid var(--border); border-radius: 12px;
+  padding: 12px 20px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: background .15s;
+}
+.btn-ghost:hover { background: var(--ice); }
+
+.bar-credit { font-size: 11px; color: #99b0cc; font-weight: 500; }
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .bottom-bar, .progress-strip, .modal-backdrop, .qr-container { display: none !important; }
+  .card, .dual-card { box-shadow: none; border: 1.5px solid #d0e0ef; }
+  .hero { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-bg-circles"><span></span><span></span><span></span></div>
+  <div class="hero-content">
+    <div class="hero-pill">📋 Lembar Kerja Peserta Didik</div>
+    <h1>LKPD <span>Studi Kasus</span></h1>
+    <p class="hero-sub">Perjalanan Seporsi Mie Instan dalam<br>Perdagangan Internasional</p>
+    <div class="hero-tags">
+      <div class="hero-tag">📚 IPS Kelas VIII SMP</div>
+      <div class="hero-tag">🌐 Ekonomi Global</div>
+      <div class="hero-tag">⏱ ±60 Menit</div>
+    </div>
+  </div>
+  <div class="hero-illo">
+    <div class="illo-ship">🚢</div>
+    <div class="illo-row">🌏 🍜 📦</div>
+  </div>
+</div>
+
+<!-- ── QR CODE ── -->
+<div class="qr-container">
+  <span class="qr-label">📱 Akses LKPD via QR Code</span>
+  <div id="qrcode"></div>
+  <span class="qr-hint">Scan dengan smartphone untuk akses halaman ini</span>
+</div>
+
+<!-- ── PROGRESS ── -->
+<div class="progress-strip">
+  <span class="prog-label">📊 Progres Pengisian</span>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <span class="prog-pct" id="progPct">0%</span>
+</div>
+
+<!-- ── 01 IDENTITAS ── -->
+<div class="sec-divider">01 &nbsp; Identitas Siswa</div>
+<div class="card">
+  <div class="card-hd">
+    <div class="card-ic ic-blue">👤</div>
+    <div><div class="card-hd-title">Identitas Siswa</div><div class="card-hd-sub">Lengkapi data dirimu sebelum mengerjakan LKPD</div></div>
+  </div>
+  <div class="card-bd">
+    <div class="id-grid">
+      <div class="field"><label>Nama Lengkap</label><input type="text" id="f-nama" placeholder="Tulis nama lengkap kamu…" oninput="tick()"></div>
+      <div class="field"><label>Kelas</label><input type="text" id="f-kelas" placeholder="Contoh: VIII-A" oninput="tick()"></div>
+      <div class="field"><label>Tanggal</label><input type="date" id="f-tgl" oninput="tick()"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 02 TUJUAN ── -->
+<div class="sec-divider">02 &nbsp; Tujuan Pembelajaran</div>
+<div class="card">
+  <div class="card-hd">
+    <div class="card-ic ic-gold">🎯</div>
+    <div><div class="card-hd-title">Tujuan Pembelajaran</div><div class="card-hd-sub">Kompetensi yang akan kamu capai setelah mengerjakan LKPD ini</div></div>
+  </div>
+  <div class="card-bd">
+    <ul class="tujuan-list">
+      <li><span class="t-num">1</span>Peserta didik dapat menjelaskan definisi perdagangan internasional dengan benar.</li>
+      <li><span class="t-num">2</span>Peserta didik dapat mengidentifikasi faktor pendorong perdagangan internasional.</li>
+      <li><span class="t-num">3</span>Peserta didik dapat menganalisis manfaat dan hambatan perdagangan internasional.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── 03 STUDI KASUS ── -->
+<div class="sec-divider">03 &nbsp; Studi Kasus</div>
+<div class="card">
+  <div class="card-hd">
+    <div class="card-ic ic-gold">🍜</div>
+    <div><div class="card-hd-title">Studi Kasus: Perjalanan Seporsi Mie Instan</div><div class="card-hd-sub">Bacalah wacana berikut dengan seksama sebelum menjawab pertanyaan</div></div>
+  </div>
+  <div class="card-bd">
+    <div class="sk-box">
+      <div class="sk-badge">📖 Wacana Studi Kasus</div>
+      <div class="sk-body">
+        <p>Tahukah kalian bahwa seporsi <span class="hl">mie instan</span> yang sering kita makan merupakan hasil kerja sama banyak negara?</p>
+        <p>Indonesia <span class="hl">mengimpor gandum</span> dari <strong>Australia</strong> karena iklim Indonesia kurang cocok untuk menanam gandum. Gandum tersebut digunakan sebagai bahan utama pembuatan mie instan.</p>
+        <p>Selain itu, beberapa <span class="hl">mesin produksi</span> mie instan didatangkan dari <strong>Jepang</strong> karena memiliki teknologi yang lebih modern. Setelah diproduksi di Indonesia, mie instan kemudian <span class="hl">diekspor</span> ke berbagai negara seperti <strong>Nigeria</strong>, <strong>Arab Saudi</strong>, dan <strong>Malaysia</strong>.</p>
+        <p>Hal ini menunjukkan bahwa setiap negara saling membutuhkan dalam kegiatan <strong>perdagangan internasional</strong>.</p>
+      </div>
+      <div class="flow">
+        <div class="fn" style="background:#2e7d32;"><span class="fn-e">🌾</span><span>Australia</span><span style="font-size:10px;opacity:.8;font-weight:500;">Gandum</span></div>
+        <span class="fa">→</span>
+        <div class="fn" style="background:#1565c0;"><span class="fn-e">🏭</span><span>Indonesia</span><span style="font-size:10px;opacity:.8;font-weight:500;">Produksi</span></div>
+        <span class="fa">→</span>
+        <div class="fn" style="background:#6a1b9a;"><span class="fn-e">🚢</span><span>Nigeria</span><span style="font-size:10px;opacity:.8;font-weight:500;">Malaysia / KSA</span></div>
+        <span class="fa" style="color:#f59e0b;">+</span>
+        <div class="fn" style="background:#b71c1c;"><span class="fn-e">⚙️</span><span>Jepang</span><span style="font-size:10px;opacity:.8;font-weight:500;">Mesin</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 04 TABEL ── -->
+<div class="sec-divider">04 &nbsp; Identifikasi Ekspor &amp; Impor</div>
+<div class="card">
+  <div class="card-hd">
+    <div class="card-ic ic-teal">📊</div>
+    <div><div class="card-hd-title">Tabel Identifikasi Kegiatan Ekspor dan Impor</div><div class="card-hd-sub">Lengkapi kolom Ekspor/Impor dan Negara yang Terlibat</div></div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:40px;">#</th>
+          <th>Kegiatan</th>
+          <th style="min-width:150px;">Ekspor / Impor</th>
+          <th>Negara yang Terlibat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-kegiatan" style="text-align:center;width:40px;padding:12px 8px;">1</td>
+          <td class="td-kegiatan"><span class="ke-icon">🌾</span>Indonesia membeli gandum dari Australia</td>
+          <td><select id="t1j" onchange="styleSelect(this);tick()"><option value="">— Pilih —</option><option value="Impor">Impor</option><option value="Ekspor">Ekspor</option></select></td>
+          <td><input type="text" id="t1n" placeholder="Tulis negara…" oninput="tick()"></td>
+        </tr>
+        <tr>
+          <td class="td-kegiatan" style="text-align:center;padding:12px 8px;">2</td>
+          <td class="td-kegiatan"><span class="ke-icon">⚙️</span>Indonesia membeli mesin produksi dari Jepang</td>
+          <td><select id="t2j" onchange="styleSelect(this);tick()"><option value="">— Pilih —</option><option value="Impor">Impor</option><option value="Ekspor">Ekspor</option></select></td>
+          <td><input type="text" id="t2n" placeholder="Tulis negara…" oninput="tick()"></td>
+        </tr>
+        <tr>
+          <td class="td-kegiatan" style="text-align:center;padding:12px 8px;">3</td>
+          <td class="td-kegiatan"><span class="ke-icon">🚢</span>Indonesia menjual mie instan ke luar negeri</td>
+          <td><select id="t3j" onchange="styleSelect(this);tick()"><option value="">— Pilih —</option><option value="Impor">Impor</option><option value="Ekspor">Ekspor</option></select></td>
+          <td><input type="text" id="t3n" placeholder="Tulis negara…" oninput="tick()"></td>
+        </tr>
+        <tr>
+          <td class="td-kegiatan" style="text-align:center;padding:12px 8px;">4</td>
+          <td class="td-kegiatan">
+            <input type="text" id="t4k" placeholder="✏️ Tambahkan kegiatan lain…" oninput="tick()" style="padding:0;background:transparent;border:none;border-bottom:2px dashed var(--border);border-radius:0;font-size:13.5px;width:100%;">
+          </td>
+          <td><select id="t4j" onchange="styleSelect(this);tick()"><option value="">— Pilih —</option><option value="Impor">Impor</option><option value="Ekspor">Ekspor</option></select></td>
+          <td><input type="text" id="t4n" placeholder="Tulis negara…" oninput="tick()"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── 05 PERTANYAAN ── -->
+<div class="sec-divider">05 &nbsp; Pertanyaan Analisis</div>
+<div class="card">
+  <div class="card-hd">
+    <div class="card-ic ic-navy">🔍</div>
+    <div><div class="card-hd-title">Pertanyaan Analisis</div><div class="card-hd-sub">Jawablah setiap pertanyaan secara lengkap dan terperinci</div></div>
+  </div>
+  <div class="card-bd">
+    <div class="q-stack">
+
+      <div class="q-card">
+        <div class="q-hd"><div class="q-num">1</div><p class="q-text">Mengapa Indonesia <strong>mengimpor gandum</strong> dari Australia? Kaitkan dengan kondisi geografis dan iklim Indonesia!</p></div>
+        <textarea id="q1" placeholder="Tuliskan jawabanmu di sini…" oninput="countChar(this,'c1');tick()"></textarea>
+        <div class="q-foot" id="c1">0 karakter</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-hd"><div class="q-num">2</div><p class="q-text">Apa <strong>manfaat perdagangan internasional</strong> bagi Indonesia berdasarkan studi kasus di atas?</p></div>
+        <textarea id="q2" placeholder="Tuliskan jawabanmu di sini…" oninput="countChar(this,'c2');tick()"></textarea>
+        <div class="q-foot" id="c2">0 karakter</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-hd"><div class="q-num">3</div><p class="q-text">Mengapa Indonesia <strong>membeli mesin produksi dari Jepang</strong> dan tidak membuat sendiri?</p></div>
+        <textarea id="q3" placeholder="Tuliskan jawabanmu di sini…" oninput="countChar(this,'c3');tick()"></textarea>
+        <div class="q-foot" id="c3">0 karakter</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-hd"><div class="q-num">4</div><p class="q-text">Apa yang <strong>terjadi jika Australia berhenti mengekspor gandum</strong> ke Indonesia? Bagaimana dampaknya?</p></div>
+        <textarea id="q4" placeholder="Tuliskan jawabanmu di sini…" oninput="countChar(this,'c4');tick()"></textarea>
+        <div class="q-foot" id="c4">0 karakter</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-hd"><div class="q-num">5</div><p class="q-text">Mengapa <strong>negara-negara di dunia perlu bekerja sama</strong> dalam bidang ekonomi? Berikan contoh konkret!</p></div>
+        <textarea id="q5" placeholder="Tuliskan jawabanmu di sini…" oninput="countChar(this,'c5');tick()"></textarea>
+        <div class="q-foot" id="c5">0 karakter</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── 06 KESIMPULAN + REFLEKSI ── -->
+<div class="sec-divider">06 &nbsp; Penutup</div>
+<div class="dual">
+  <div class="dual-card">
+    <div class="dual-hd kesimpulan">
+      <span style="font-size:22px;">📝</span>
+      <span class="dual-title">Kesimpulan</span>
+    </div>
+    <textarea id="kesimpulan" placeholder="Tuliskan kesimpulan dari kegiatan belajar ini. Apa hal paling penting yang kamu pelajari tentang perdagangan internasional?…" oninput="tick()"></textarea>
+  </div>
+  <div class="dual-card">
+    <div class="dual-hd refleksi">
+      <span style="font-size:22px;">💬</span>
+      <span class="dual-title">Refleksi Siswa</span>
+    </div>
+    <textarea id="refleksi" placeholder="Bagaimana perasaanmu setelah mengerjakan LKPD ini? Adakah hal yang belum kamu pahami? Apa yang ingin kamu pelajari lebih lanjut?…" oninput="tick()"></textarea>
+  </div>
+</div>
+
+<!-- ── BOTTOM BAR ── -->
+<div class="bottom-bar">
+  <div class="bar-left">
+    <button class="btn-send" onclick="openModal()">📤 Kirim Jawaban</button>
+    <button class="btn-main" onclick="window.print()">🖨️ Cetak / PDF</button>
+    <button class="btn-ghost" onclick="doReset()">🔄 Reset</button>
+  </div>
+  <span class="bar-credit">LKPD IPS Kelas VIII · Perdagangan Internasional &amp; Ekonomi Global</span>
+</div>
+
+</div><!-- /page -->
+
+<!-- ── MODAL KIRIM ── -->
+<div class="modal-backdrop" id="modalBd">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div id="modalForm">
+      <div class="modal-icon">📤</div>
+      <div class="modal-title">Kirim Jawaban</div>
+      <div class="modal-desc">Pastikan semua jawaban sudah diisi dengan lengkap sebelum mengirim ke guru.</div>
+
+      <div class="modal-field">
+        <label>Email Guru / Google Classroom</label>
+        <input type="email" id="m-email" placeholder="guru@sekolah.sch.id">
+      </div>
+      <div class="modal-field">
+        <label>Nama Mata Pelajaran</label>
+        <input type="text" id="m-mapel" value="IPS Kelas VIII" placeholder="Contoh: IPS Kelas VIII">
+      </div>
+      <div class="modal-field">
+        <label>Metode Pengiriman</label>
+        <select id="m-metode">
+          <option value="email">📧 Kirim via Email</option>
+          <option value="gdocs">📄 Salin ke Google Docs</option>
+          <option value="print">🖨️ Cetak &amp; Serahkan Langsung</option>
+          <option value="wa">💬 Salin &amp; Kirim via WhatsApp</option>
+        </select>
+      </div>
+
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeModal()">Batal</button>
+        <button class="btn-send-confirm" id="btnKirim" onclick="doSend()">
+          <span>📤</span> Kirim Sekarang
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-success" id="modalSuccess">
+      <div class="s-icon">✅</div>
+      <div class="s-title">Jawaban Berhasil Dikirim!</div>
+      <div class="s-desc" id="successDesc">Ringkasan jawabanmu telah disalin ke clipboard. Kamu bisa menempelkannya ke media yang dipilih.</div>
+      <br>
+      <button class="btn-send-confirm" onclick="closeModal()" style="width:100%;justify-content:center;">
+        Tutup
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Generate QR Code ──
+window.addEventListener('load', function() {
+  const url = window.location.href;
+  new QRCode(document.getElementById("qrcode"), {
+    text: url,
+    width: 180,
+    height: 180,
+    correctLevel: QRCode.CorrectLevel.H,
+    colorDark: "#0d2b5e",
+    colorLight: "#ffffff"
+  });
+});
+
+// ── Auto date ──
+document.getElementById('f-tgl').value = new Date().toISOString().split('T')[0];
+
+// ── Field IDs for progress ──
+const FIELDS = ['f-nama','f-kelas','f-tgl','t1j','t1n','t2j','t2n','t3j','t3n','q1','q2','q3','q4','q5','kesimpulan','refleksi'];
+
+function tick() {
+  let done = 0;
+  FIELDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.value && el.value.trim()) done++;
+  });
+  const pct = Math.round(done / FIELDS.length * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+}
+
+function countChar(el, countId) {
+  const n = el.value.length;
+  document.getElementById(countId).textContent = n + ' karakter';
+}
+
+function styleSelect(sel) {
+  sel.className = '';
+  if (sel.value === 'Ekspor') sel.classList.add('sel-ekspor');
+  if (sel.value === 'Impor')  sel.classList.add('sel-impor');
+}
+
+// ── Reset ──
+function doReset() {
+  if (!confirm('Apakah kamu yakin ingin menghapus semua jawaban?')) return;
+  const allInputs = document.querySelectorAll('input[type="text"], input[type="date"], input[type="email"], textarea, select');
+  allInputs.forEach(el => {
+    el.value = '';
+    el.className = '';
+  });
+  document.getElementById('f-tgl').value = new Date().toISOString().split('T')[0];
+  document.querySelectorAll('.q-foot').forEach(f => f.textContent = '0 karakter');
+  tick();
+}
+
+// ── Modal ──
+function openModal() {
+  document.getElementById('modalBd').classList.add('open');
+  document.getElementById('modalForm').style.display = '';
+  document.getElementById('modalSuccess').style.display = 'none';
+}
+function closeModal() {
+  document.getElementById('modalBd').classList.remove('open');
+}
+document.getElementById('modalBd').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ── Collect answers ──
+function collect() {
+  const g = id => (document.getElementById(id)?.value || '').trim();
+  return `===== LKPD PERDAGANGAN INTERNASIONAL =====
+Nama   : ${g('f-nama')}
+Kelas  : ${g('f-kelas')}
+Tanggal: ${g('f-tgl')}
+
+--- TABEL IDENTIFIKASI ---
+1. ${g('t1j')||'…'} | ${g('t1n')||'…'}
+2. ${g('t2j')||'…'} | ${g('t2n')||'…'}
+3. ${g('t3j')||'…'} | ${g('t3n')||'…'}
+4. ${g('t4k')||'(kosong)'} | ${g('t4j')||'…'} | ${g('t4n')||'…'}
+
+--- PERTANYAAN ANALISIS ---
+1. ${g('q1')||'(belum dijawab)'}
+2. ${g('q2')||'(belum dijawab)'}
+3. ${g('q3')||'(belum dijawab)'}
+4. ${g('q4')||'(belum dijawab)'}
+5. ${g('q5')||'(belum dijawab)'}
+
+--- KESIMPULAN ---
+${g('kesimpulan')||'(belum diisi)'}
+
+--- REFLEKSI ---
+${g('refleksi')||'(belum diisi)'}`;
+}
+
+async function doSend() {
+  const nama   = document.getElementById('f-nama').value.trim();
+  const email  = document.getElementById('m-email').value.trim();
+  const metode = document.getElementById('m-metode').value;
+  const mapel  = document.getElementById('m-mapel').value.trim();
+
+  if (!nama) { alert('Isi nama siswa terlebih dahulu!'); closeModal(); return; }
+
+  const text = collect();
+  const btn  = document.getElementById('btnKirim');
+  btn.disabled = true;
+  btn.innerHTML = '<span>⏳</span> Memproses…';
+
+  await new Promise(r => setTimeout(r, 900));
+
+  // Always copy to clipboard
+  try { await navigator.clipboard.writeText(text); } catch(e) {}
+
+  let desc = '';
+  if (metode === 'email') {
+    const subject = encodeURIComponent(`[LKPD] ${mapel} – ${nama}`);
+    const body    = encodeURIComponent(text);
+    if (email) window.open(`mailto:${email}?subject=${subject}&body=${body}`, '_blank');
+    desc = email
+      ? `Aplikasi email telah dibuka dengan subjek "${mapel} – ${nama}". Ringkasan jawaban juga telah disalin ke clipboard.`
+      : 'Ringkasan jawaban telah disalin ke clipboard. Tempelkan ke email gurumu!';
+  } else if (metode === 'gdocs') {
+    desc = 'Ringkasan jawaban telah disalin ke clipboard. Buka Google Docs lalu tekan Ctrl+V (atau Cmd+V) untuk menempelkan jawabanmu.';
+  } else if (metode === 'wa') {
+    const wa = encodeURIComponent(text);
+    window.open(`https://wa.me/?text=${wa}`, '_blank');
+    desc = 'WhatsApp telah dibuka. Pilih kontak gurumu dan kirim pesan.';
+  } else {
+    desc = 'Silakan cetak halaman ini (tombol Cetak) dan serahkan langsung kepada guru.';
+  }
+
+  document.getElementById('successDesc').textContent = desc;
+  document.getElementById('modalForm').style.display = 'none';
+  document.getElementById('modalSuccess').style.display = 'block';
+  btn.disabled = false;
+  btn.innerHTML = '<span>📤</span> Kirim Sekarang';
+}
+
+// init
+tick();
+</script>
+</body>
+</html>
